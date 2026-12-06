@@ -1,0 +1,43 @@
+# phone-install
+
+**Install any GitHub repo from your phone — paste a link, the cloud installs + tests it. No computer, no terminal.**
+
+Desktop users already do this: they tell an AI coding agent a repo name and it downloads + installs it in the cloud. Mobile users had no way to do that — every cloud tool wanted a computer or a terminal. This repo is that way, for your phone.
+
+## How it works
+
+1. Open this repo in the **GitHub mobile app** (or on github.com).
+2. Go to the **Actions** tab → workflow **"Install a repo from your phone"** → **Run workflow**.
+3. Paste a GitHub repo URL (or `owner/repo`) into the `repo_url` field and run it.
+4. A cloud runner clones the repo, detects its stack, installs it, and runs its tests if it has any.
+5. You get a clear summary: **✅ Installed** or **❌ Failed (and why)** — plus what to do next.
+
+## What it does
+
+| Repo type | What happens |
+|---|---|
+| Node (`package.json`) | `npm ci` (or `npm install`), then `npm test` if a test script exists |
+| Python (`requirements.txt` / `pyproject.toml`) | `pip install`, then `pytest` if tests exist |
+| Static site (HTML/CSS/JS only) | No install step — files are listed and checked |
+| Anything else | Clear "unknown stack" message — the run fails loudly, never silently green |
+
+Every run ends with a job summary: repo, detected stack, install result, test result (or "no tests found"), and the next step.
+
+## What it does NOT do
+
+- **No hosting.** It installs + tests a repo and reports back. It does not deploy or host anything for you.
+- **Public repos only (for now).** Private repos need a token — not supported yet.
+- **No secrets.** Never put tokens, passwords, or API keys in the workflow input. The input is only a repo URL.
+- **No silent green ticks.** If clone, install, or test fails, the run fails and says why.
+
+## Security
+
+Any repo's code is untrusted code. It only ever runs on an **ephemeral GitHub-hosted runner** that is destroyed when the run ends — never on your phone, never on a server you own. Only install repos you trust.
+
+## Status
+
+Early MVP. Coming next: a `SKILL.md` (same flow from a chat), and a small website (paste a URL, see the status).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
