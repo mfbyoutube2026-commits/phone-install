@@ -6,6 +6,12 @@
 # if it has any, and always ends with a clear ✅ / ❌ job summary.
 # It NEVER passes silently on failure: clone/install/test failure fails the run.
 #
+# v2 — the installed code is SAVED, not lost with the runner: after a
+# successful install+test, the repo's files (without dependency folders like
+# node_modules) are pushed to a branch named installed/<owner>-<repo> in THIS
+# repo, together with an INSTALL-REPORT.md. Open this repo in the GitHub app,
+# switch to that branch, and browse or download the code.
+#
 # Security: the input is passed via env (not interpolated into the script),
 # validated against owner/repo format, and only ever runs on an ephemeral
 # GitHub-hosted runner. No secrets, no tokens. Public repos only for now.
@@ -21,7 +27,7 @@ name: Install a repo from your phone
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   install:
@@ -30,6 +36,9 @@ jobs:
     env:
       REPO_INPUT: ${{ inputs.repo_url }}
     steps:
+      - name: Check out this repo (for saving results back)
+        uses: actions/checkout@v4
+
       - name: Install repo
         id: install
         run: |
@@ -37,12 +46,14 @@ jobs:
 
           # ---- result tracking (summary is written by the EXIT trap) ----
           REPO=""
+          BRANCH=""
           STACK="not detected"
           INSTALL_RESULT="not attempted"
           TEST_RESULT="not attempted"
+          SAVE_RESULT="not saved (install failed)"
           EXIT_CODE=0
 
-          summary() {
+          write_summary_file() {
             {
               if [ "$EXIT_CODE" -eq 0 ]; then
                 echo "## ✅ Installed: \`$REPO\`"
@@ -56,15 +67,16 @@ jobs:
               echo "| Stack | $STACK |"
               echo "| Install | $INSTALL_RESULT |"
               echo "| Tests | $TEST_RESULT |"
+              echo "| Saved | $SAVE_RESULT |"
               echo ""
               if [ "$EXIT_CODE" -eq 0 ]; then
-                echo "**Next step:** the repo is installed and checked on this runner. The runner is destroyed after the run, so copy what you need from the logs, or open the repo on GitHub to work on it."
+                echo "**Where is the code?** On branch \`$BRANCH\` in this repo — open this repo in the GitHub app, switch to that branch, and browse or download the installed code. Dependency folders (like \`node_modules\`) are NOT saved — reinstall them with the command in \`INSTALL-REPORT.md\` on that branch."
               else
                 echo "**What went wrong:** see the step that failed above. Common causes: repo does not exist or is private, install error (missing lockfile / dependency conflict), or failing tests in the repo itself."
               fi
-            } >> "$GITHUB_STEP_SUMMARY"
+            } > summary.md
           }
-          trap summary EXIT
+          trap 'write_summary_file; cat summary.md >> "$GITHUB_STEP_SUMMARY"; cp summary.md install-report.md' EXIT
 
           fail() { echo "ERROR: $1"; EXIT_CODE=1; exit 1; }
 
@@ -139,3 +151,30 @@ jobs:
           fi
 
           echo "Done. Install: $INSTALL_RESULT | Tests: $TEST_RESULT"
+
+          # ---- 4. save the installed code to a branch (so it is NOT lost
+          #         when the runner is destroyed) ----
+          cd "$GITHUB_WORKSPACE" || fail "could not return to workspace"
+          BRANCH="installed/${REPO//\//-}"
+          write_summary_file
+          cp summary.md install-report.md
+          SAVED_DIR="$(mktemp -d)"
+          (cd target && tar --exclude='./.git' --exclude='./node_modules' --exclude='./__pycache__' --exclude='./.venv' --exclude='./venv' --exclude='./.tox' --exclude='./.pytest_cache' -cf - .) | (cd "$SAVED_DIR" && tar -xf -)
+          cp install-report.md "$SAVED_DIR/INSTALL-REPORT.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "$BRANCH"
+          git rm -rf . >/dev/null 2>&1 || true
+          rm -rf target summary.md install-report.md .github
+          cp -r "$SAVED_DIR/." .
+          git add -A
+          if git commit -m "Installed ${REPO} (run ${GITHUB_RUN_ID})"; then
+            if git push origin "$BRANCH" --force; then
+              SAVE_RESULT="✅ branch \`$BRANCH\`"
+            else
+              fail "could not push saved branch $BRANCH"
+            fi
+          else
+            fail "could not commit saved branch $BRANCH"
+          fi
+          echo "Saved to branch: $BRANCH"
