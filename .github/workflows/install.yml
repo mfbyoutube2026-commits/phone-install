@@ -100,8 +100,8 @@ jobs:
 
           # ---- 2. clone (shallow) ----
           rm -rf target
-          if ! git clone --depth 1 "https://github.com/${REPO}.git" target 2>clone_err.txt; then
-            echo "--- clone error ---"; cat clone_err.txt
+          if ! git clone --depth 1 "https://github.com/${REPO}.git" target 2>"${RUNNER_TEMP:-/tmp}/clone_err.txt"; then
+            echo "--- clone error ---"; cat "${RUNNER_TEMP:-/tmp}/clone_err.txt"
             fail "clone failed — repo does not exist, is private, or the URL is wrong"
           fi
           echo "Cloned OK."
@@ -171,7 +171,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout --orphan "$BRANCH"
           git rm -rf . >/dev/null 2>&1 || true
-          rm -rf target summary.md install-report.md .github
+          rm -rf target summary.md install-report.md .github clone_err.txt
           cp -r "$SAVED_DIR/." .
           git add -A
           if git commit -m "Installed ${REPO} (run ${GITHUB_RUN_ID})"; then
