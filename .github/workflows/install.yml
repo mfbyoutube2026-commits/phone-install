@@ -53,6 +53,7 @@ jobs:
           STACK="not detected"
           INSTALL_RESULT="not attempted"
           TEST_RESULT="not attempted"
+          REINSTALL_CMD="—"
           SAVE_RESULT="not saved yet"
           EXIT_CODE=0
 
@@ -70,10 +71,11 @@ jobs:
               echo "| Stack | $STACK |"
               echo "| Install | $INSTALL_RESULT |"
               echo "| Tests | $TEST_RESULT |"
+              echo "| Reinstall | \`$REINSTALL_CMD\` |"
               echo "| Saved | $SAVE_RESULT |"
               echo ""
               if [ "$EXIT_CODE" -eq 0 ]; then
-                echo "**Where is the code?** On branch \`$BRANCH\` in this repo — open this repo in the GitHub app, switch to that branch, and browse or download the installed code. Dependency folders (like \`node_modules\`) are NOT saved — reinstall them with the command in \`INSTALL-REPORT.md\` on that branch."
+                echo "**Where is the code?** On branch \`$BRANCH\` in this repo — open this repo in the GitHub app, switch to that branch, and browse or download the installed code. Dependency folders (like \`node_modules\`) are NOT saved — run the Reinstall command in the table above to restore them."
               else
                 echo "**What went wrong:** see the step that failed above. Common causes: repo does not exist or is private, install error (missing lockfile / dependency conflict), or failing tests in the repo itself."
               fi
@@ -111,9 +113,9 @@ jobs:
             echo "Stack: Node"
             node --version
             if [ -f package-lock.json ]; then
-              if npm ci --no-audit --no-fund; then INSTALL_RESULT="✅ npm ci succeeded"; else INSTALL_RESULT="❌ npm ci failed"; fail "npm ci failed"; fi
+              if npm ci --no-audit --no-fund; then INSTALL_RESULT="✅ npm ci succeeded"; REINSTALL_CMD="npm ci"; else INSTALL_RESULT="❌ npm ci failed"; fail "npm ci failed"; fi
             else
-              if npm install --no-audit --no-fund; then INSTALL_RESULT="✅ npm install succeeded (no lockfile, used npm install)"; else INSTALL_RESULT="❌ npm install failed"; fail "npm install failed"; fi
+              if npm install --no-audit --no-fund; then INSTALL_RESULT="✅ npm install succeeded (no lockfile, used npm install)"; REINSTALL_CMD="npm install"; else INSTALL_RESULT="❌ npm install failed"; fail "npm install failed"; fi
             fi
             if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.test ? 0 : 1)"; then
               echo "Test script found — running npm test..."
@@ -126,11 +128,11 @@ jobs:
             echo "Stack: Python"
             python3 --version
             if [ -f requirements.txt ]; then
-              if python3 -m pip install -q -r requirements.txt; then INSTALL_RESULT="✅ pip install -r requirements.txt succeeded"; else INSTALL_RESULT="❌ pip install failed"; fail "pip install failed"; fi
+              if python3 -m pip install -q -r requirements.txt; then INSTALL_RESULT="✅ pip install -r requirements.txt succeeded"; REINSTALL_CMD="pip install -r requirements.txt"; else INSTALL_RESULT="❌ pip install failed"; fail "pip install failed"; fi
             elif [ -f pyproject.toml ]; then
-              if python3 -m pip install -q .; then INSTALL_RESULT="✅ pip install . succeeded"; else INSTALL_RESULT="❌ pip install . failed"; fail "pip install . failed"; fi
+              if python3 -m pip install -q .; then INSTALL_RESULT="✅ pip install . succeeded"; REINSTALL_CMD="pip install ."; else INSTALL_RESULT="❌ pip install . failed"; fail "pip install . failed"; fi
             else
-              if python3 -m pip install -q .; then INSTALL_RESULT="✅ pip install . succeeded"; else INSTALL_RESULT="❌ pip install . failed"; fail "pip install . failed"; fi
+              if python3 -m pip install -q .; then INSTALL_RESULT="✅ pip install . succeeded"; REINSTALL_CMD="pip install ."; else INSTALL_RESULT="❌ pip install . failed"; fail "pip install . failed"; fi
             fi
             if [ -d tests ] || [ -d test ] || ls test_*.py *_test.py 2>/dev/null | grep -q .; then
               echo "Tests found — running pytest..."
@@ -143,6 +145,7 @@ jobs:
             STACK="Static site (HTML/CSS/JS)"
             echo "Stack: static site — nothing to install."
             INSTALL_RESULT="nothing to install (static files)"
+            REINSTALL_CMD="nothing to install"
             TEST_RESULT="not applicable (static site)"
             echo "--- top-level files ---"
             ls -la | head -40
@@ -174,6 +177,16 @@ jobs:
           if git commit -m "Installed ${REPO} (run ${GITHUB_RUN_ID})"; then
             if git push origin "$BRANCH" --force; then
               SAVE_RESULT="✅ branch \`$BRANCH\`"
+              # The report file was written BEFORE the push, so it still says
+              # "not saved yet" — rewrite it with the final result and amend.
+              write_summary_file
+              cp summary.md install-report.md
+              cp install-report.md INSTALL-REPORT.md
+              git add INSTALL-REPORT.md
+              git commit --amend --no-edit
+              if ! git push origin "$BRANCH" --force; then
+                echo "WARNING: amended report push failed — the code IS saved on the branch, but INSTALL-REPORT.md may still say 'not saved yet'"
+              fi
             else
               SAVE_RESULT="❌ save failed — push rejected (see logs)"
               fail "could not push saved branch $BRANCH"
