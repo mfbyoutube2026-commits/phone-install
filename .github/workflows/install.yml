@@ -1,0 +1,141 @@
+# phone-install — install any public GitHub repo from your phone.
+#
+# Trigger: Actions tab -> "Install a repo from your phone" -> Run workflow
+#          -> paste a repo URL (or owner/repo) into repo_url.
+# The runner clones the repo, detects its stack, installs it, runs its tests
+# if it has any, and always ends with a clear ✅ / ❌ job summary.
+# It NEVER passes silently on failure: clone/install/test failure fails the run.
+#
+# Security: the input is passed via env (not interpolated into the script),
+# validated against owner/repo format, and only ever runs on an ephemeral
+# GitHub-hosted runner. No secrets, no tokens. Public repos only for now.
+
+name: Install a repo from your phone
+
+"on":
+  workflow_dispatch:
+    inputs:
+      repo_url:
+        description: 'GitHub repo to install — full URL or owner/repo (e.g. sindresorhus/is-plain-obj)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      REPO_INPUT: ${{ inputs.repo_url }}
+    steps:
+      - name: Install repo
+        id: install
+        run: |
+          set -uo pipefail
+
+          # ---- result tracking (summary is written by the EXIT trap) ----
+          REPO=""
+          STACK="not detected"
+          INSTALL_RESULT="not attempted"
+          TEST_RESULT="not attempted"
+          EXIT_CODE=0
+
+          summary() {
+            {
+              if [ "$EXIT_CODE" -eq 0 ]; then
+                echo "## ✅ Installed: \`$REPO\`"
+              else
+                echo "## ❌ Failed: \`$REPO\`"
+              fi
+              echo ""
+              echo "| Item | Result |"
+              echo "| --- | --- |"
+              echo "| Repo | \`$REPO\` |"
+              echo "| Stack | $STACK |"
+              echo "| Install | $INSTALL_RESULT |"
+              echo "| Tests | $TEST_RESULT |"
+              echo ""
+              if [ "$EXIT_CODE" -eq 0 ]; then
+                echo "**Next step:** the repo is installed and checked on this runner. The runner is destroyed after the run, so copy what you need from the logs, or open the repo on GitHub to work on it."
+              else
+                echo "**What went wrong:** see the step that failed above. Common causes: repo does not exist or is private, install error (missing lockfile / dependency conflict), or failing tests in the repo itself."
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
+          }
+          trap summary EXIT
+
+          fail() { echo "ERROR: $1"; EXIT_CODE=1; exit 1; }
+
+          # ---- 1. validate + normalize input ----
+          RAW="$(printf '%s' "$REPO_INPUT" | tr -d '[:space:]')"
+          REPO="${RAW#https://github.com/}"
+          REPO="${REPO#http://github.com/}"
+          REPO="${REPO#github.com/}"
+          REPO="${REPO%.git}"
+          REPO="${REPO%/}"
+          if ! printf '%s' "$REPO" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$'; then
+            echo "Input was: $REPO_INPUT"
+            fail "input must be a GitHub repo URL or owner/repo (example: sindresorhus/is-plain-obj)"
+          fi
+          echo "Installing: $REPO"
+
+          # ---- 2. clone (shallow) ----
+          rm -rf target
+          if ! git clone --depth 1 "https://github.com/${REPO}.git" target 2>clone_err.txt; then
+            echo "--- clone error ---"; cat clone_err.txt
+            fail "clone failed — repo does not exist, is private, or the URL is wrong"
+          fi
+          echo "Cloned OK."
+          cd target || fail "could not enter cloned directory"
+
+          # ---- 3. detect stack + install + test ----
+          if [ -f package.json ]; then
+            STACK="Node (package.json)"
+            echo "Stack: Node"
+            node --version
+            if [ -f package-lock.json ]; then
+              if npm ci --no-audit --no-fund; then INSTALL_RESULT="✅ npm ci succeeded"; else INSTALL_RESULT="❌ npm ci failed"; fail "npm ci failed"; fi
+            else
+              if npm install --no-audit --no-fund; then INSTALL_RESULT="✅ npm install succeeded (no lockfile, used npm install)"; else INSTALL_RESULT="❌ npm install failed"; fail "npm install failed"; fi
+            fi
+            if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.test ? 0 : 1)"; then
+              echo "Test script found — running npm test..."
+              if CI=true npm test; then TEST_RESULT="✅ npm test passed"; else TEST_RESULT="❌ npm test failed"; fail "npm test failed"; fi
+            else
+              TEST_RESULT="no test script found in package.json"
+            fi
+          elif [ -f requirements.txt ] || [ -f pyproject.toml ] || [ -f setup.py ]; then
+            STACK="Python (requirements.txt / pyproject.toml / setup.py)"
+            echo "Stack: Python"
+            python3 --version
+            if [ -f requirements.txt ]; then
+              if python3 -m pip install -q -r requirements.txt; then INSTALL_RESULT="✅ pip install -r requirements.txt succeeded"; else INSTALL_RESULT="❌ pip install failed"; fail "pip install failed"; fi
+            elif [ -f pyproject.toml ]; then
+              if python3 -m pip install -q .; then INSTALL_RESULT="✅ pip install . succeeded"; else INSTALL_RESULT="❌ pip install . failed"; fail "pip install . failed"; fi
+            else
+              if python3 -m pip install -q .; then INSTALL_RESULT="✅ pip install . succeeded"; else INSTALL_RESULT="❌ pip install . failed"; fail "pip install . failed"; fi
+            fi
+            if [ -d tests ] || [ -d test ] || ls test_*.py *_test.py 2>/dev/null | grep -q .; then
+              echo "Tests found — running pytest..."
+              python3 -m pip install -q pytest 2>/dev/null || true
+              if python3 -m pytest -q; then TEST_RESULT="✅ pytest passed"; else TEST_RESULT="❌ pytest failed"; fail "pytest failed"; fi
+            else
+              TEST_RESULT="no tests found"
+            fi
+          elif find . -maxdepth 2 -name '*.html' -print -quit | grep -q .; then
+            STACK="Static site (HTML/CSS/JS)"
+            echo "Stack: static site — nothing to install."
+            INSTALL_RESULT="nothing to install (static files)"
+            TEST_RESULT="not applicable (static site)"
+            echo "--- top-level files ---"
+            ls -la | head -40
+          else
+            STACK="unknown"
+            echo "--- top-level files ---"
+            ls -la | head -40
+            fail "unknown stack — no package.json, no Python requirements/pyproject/setup.py, no HTML files. This repo type is not supported yet."
+          fi
+
+          echo "Done. Install: $INSTALL_RESULT | Tests: $TEST_RESULT"
