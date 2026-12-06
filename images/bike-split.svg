@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Bike loan split">
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="80" y="78" font-family='Arial, Helvetica, sans-serif' font-size="40" font-weight="bold" fill="#111827">CG 125 — Rs 238,500 bike</text>
+<text x="80" y="118" font-family='Arial, Helvetica, sans-serif' font-size="24" fill="#6b7280">Rs 200,000 loan at 15% for 2 years</text>
+<rect x="80" y="170" width="1040" height="80" rx="10" fill="#e5e7eb"/>
+<rect x="80" y="170" width="168" height="80" rx="10" fill="#1d4ed8"/>
+<rect x="248" y="170" width="872" height="80" rx="10" fill="#006958"/>
+<text x="684" y="219" font-family='Arial, Helvetica, sans-serif' font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">Loan Rs 200,000</text>
+<rect x="80" y="280" width="26" height="26" rx="5" fill="#1d4ed8"/>
+<text x="118" y="302" font-family='Arial, Helvetica, sans-serif' font-size="24" fill="#111827">Down Rs 38,500 (16%)</text>
+<rect x="438" y="280" width="26" height="26" rx="5" fill="#006958"/>
+<text x="476" y="302" font-family='Arial, Helvetica, sans-serif' font-size="24" fill="#111827">Loan Rs 200,000 (84%)</text>
+<rect x="80" y="350" width="1040" height="80" rx="10" fill="#e5e7eb"/>
+<rect x="80" y="350" width="894" height="80" rx="10" fill="#006958"/>
+<text x="527" y="399" font-family='Arial, Helvetica, sans-serif' font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">Loan Rs 200,000</text>
+<rect x="974" y="350" width="146" height="80" rx="10" fill="#d97706"/>
+<rect x="80" y="460" width="26" height="26" rx="5" fill="#006958"/>
+<text x="118" y="482" font-family='Arial, Helvetica, sans-serif' font-size="24" fill="#111827">Loan 86%</text>
+<rect x="282" y="460" width="26" height="26" rx="5" fill="#d97706"/>
+<text x="320" y="482" font-family='Arial, Helvetica, sans-serif' font-size="24" fill="#111827">Interest 14%</text>
+<text x="80" y="540" font-family='Arial, Helvetica, sans-serif' font-size="34" font-weight="bold" fill="#111827">EMI Rs 9,697 / month  ·  Total Rs 232,728</text>
+</svg>

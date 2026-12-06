@@ -1,0 +1,29 @@
+# AdSense fixes 2026-11-28: pruned es/pt articles -> English tool pages
+/articles/es/calculadora-prestamos-cuota-mensual /emi-calculator/ 301
+/articles/es/calculadora-prestamos-cuota-mensual/ /emi-calculator/ 301
+/articles/es/calculadora-edad-fecha-nacimiento /age-calculator/ 301
+/articles/es/calculadora-edad-fecha-nacimiento/ /age-calculator/ 301
+/articles/pt/simulador-emprestimo-parcela-mensal /emi-calculator/ 301
+/articles/pt/simulador-emprestimo-parcela-mensal/ /emi-calculator/ 301
+# the sitemap/hreflang spelled it "mensual" (already a 404) — cover that too
+/articles/pt/simulador-emprestimo-parcela-mensual /emi-calculator/ 301
+/articles/pt/simulador-emprestimo-parcela-mensual/ /emi-calculator/ 301
+/articles/pt/calculadora-idade-data-nascimento /age-calculator/ 301
+/articles/pt/calculadora-idade-data-nascimento/ /age-calculator/ 301
+# Salary-band articles merged into the main 2026-27 guide
+/articles/100k-salary-tax-pakistan /articles/salary-tax-calculator-pakistan-2026-27 301
+/articles/100k-salary-tax-pakistan/ /articles/salary-tax-calculator-pakistan-2026-27 301
+/articles/150k-salary-tax-pakistan /articles/salary-tax-calculator-pakistan-2026-27 301
+/articles/150k-salary-tax-pakistan/ /articles/salary-tax-calculator-pakistan-2026-27 301
+/articles/200k-salary-tax-pakistan /articles/salary-tax-calculator-pakistan-2026-27 301
+/articles/200k-salary-tax-pakistan/ /articles/salary-tax-calculator-pakistan-2026-27 301
+/articles/300k-salary-tax-pakistan /articles/salary-tax-calculator-pakistan-2026-27 301
+/articles/300k-salary-tax-pakistan/ /articles/salary-tax-calculator-pakistan-2026-27 301
+# /how-we-calculate/ never existed as a page; the methodology page is the
+# "How we calculate" page the About/Disclaimer links point to.
+/how-we-calculate /methodology/ 301
+/how-we-calculate/ /methodology/ 301
+
+# Qwen Patch 2 (3 Dec 2026): date articles merged into /date-calculator
+/articles/10-din-baad-kya-tareekh-hai  /date-calculator  301
+/articles/30-din-baad-kya-tareekh-hai  /date-calculator  301

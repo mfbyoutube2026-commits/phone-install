@@ -1,0 +1,8 @@
+# Perf 3 Dec 2026: cache static assets for repeat visits.
+# No `immutable`: filenames are unversioned (same URL, new bytes after a re-encode),
+# so a 1-day max-age is the safe ceiling. HTML keeps the platform default
+# (max-age=0, must-revalidate). Cloudflare Pages reads this file at deploy.
+/assets/*
+  Cache-Control: public, max-age=86400
+/*.css
+  Cache-Control: public, max-age=86400

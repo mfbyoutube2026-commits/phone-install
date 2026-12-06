@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="EMI split">
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="80" y="78" font-family='Arial, Helvetica, sans-serif' font-size="40" font-weight="bold" fill="#111827">Rs 500,000 loan · 12% · 5 years</text>
+<text x="80" y="118" font-family='Arial, Helvetica, sans-serif' font-size="24" fill="#6b7280">Reducing-balance EMI — where each rupee goes</text>
+<rect x="80" y="190" width="1040" height="90" rx="10" fill="#e5e7eb"/>
+<rect x="80" y="190" width="779" height="90" rx="10" fill="#006958"/>
+<text x="470" y="244" font-family='Arial, Helvetica, sans-serif' font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">Principal Rs 500,000</text>
+<rect x="859" y="190" width="261" height="90" rx="10" fill="#d97706"/>
+<text x="990" y="244" font-family='Arial, Helvetica, sans-serif' font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">Interest Rs 167,333</text>
+<rect x="80" y="320" width="26" height="26" rx="5" fill="#006958"/>
+<text x="118" y="342" font-family='Arial, Helvetica, sans-serif' font-size="24" fill="#111827">Principal 75%</text>
+<rect x="347" y="320" width="26" height="26" rx="5" fill="#d97706"/>
+<text x="385" y="342" font-family='Arial, Helvetica, sans-serif' font-size="24" fill="#111827">Interest 25%</text>
+<text x="80" y="540" font-family='Arial, Helvetica, sans-serif' font-size="34" font-weight="bold" fill="#111827">EMI Rs 11,122 / month</text>
+<text x="80" y="585" font-family='Arial, Helvetica, sans-serif' font-size="26" fill="#6b7280">Total paid Rs 667,333  ·  Interest Rs 167,333</text>
+</svg>

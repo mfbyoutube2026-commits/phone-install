@@ -1,0 +1,35 @@
+# Calculator MFB
+
+> Free online calculators: loan EMI, salary tax (Pakistan), zakat, pregnancy due date, age, BMI, GST, percentage, LCM, date and unit converter. No sign-up, no cost.
+
+## Calculators
+
+- [EMI Calculator](https://calculatormfb.site/emi-calculator/): Monthly loan instalment (EMI) for home, car and bike loans, with a full amortisation breakdown.
+- [Salary Tax Calculator Pakistan 2026-27](https://calculatormfb.site/salary-tax-calculator/): Monthly and annual income tax on salary under Pakistan's 2026-27 slabs.
+- [Zakat Calculator](https://calculatormfb.site/zakat-calculator/): Zakat on cash, gold, silver and trade goods at 2.5%.
+- [Pregnancy Due Date Calculator](https://calculatormfb.site/pregnancy-calculator/): Estimated due date (EDD) from last menstrual period, with an expected date range and trimester.
+- [GST Calculator Pakistan](https://calculatormfb.site/gst-calculator/): 18% GST — add or remove GST from any amount.
+- [Age Calculator](https://calculatormfb.site/age-calculator/): Exact age from date of birth, in years, months and days.
+- [BMI Calculator](https://calculatormfb.site/bmi-calculator/): Body mass index with weight category.
+- [Percentage Calculator](https://calculatormfb.site/percentage-calculator/): Percentages, percentage change and percentage of a number.
+- [LCM Calculator](https://calculatormfb.site/lcm-calculator/): Least common multiple of two or more numbers.
+- [Date Calculator](https://calculatormfb.site/date-calculator/): Days between two dates, and add or subtract days from a date.
+- [Unit Converter](https://calculatormfb.site/unit-converter/): Length, weight, volume and area — including marla, kanal and tola.
+
+## Guides
+
+- [How to Calculate EMI](https://calculatormfb.site/articles/emi-kaise-calculate-karein): EMI formula, worked example and how banks compute instalments.
+- [How to Calculate Zakat](https://calculatormfb.site/articles/zakat-kaise-calculate-karein): Nisab thresholds and a worked zakat example.
+- [How to Calculate Age](https://calculatormfb.site/articles/age-kaise-calculate-karein): Age from date of birth, step by step.
+- [How to Find LCM](https://calculatormfb.site/articles/lcm-kaise-nikalein): LCM by prime factorisation and listing multiples.
+- [Salary Tax Calculator Pakistan 2026-27](https://calculatormfb.site/articles/salary-tax-calculator-pakistan-2026-27): Tax slabs, worked examples for common salaries.
+- [Car Loan EMI Pakistan 2026](https://calculatormfb.site/articles/car-loan-emi-pakistan-2026): Car loan EMI examples with current bank rates.
+- [Bike Loan EMI Pakistan](https://calculatormfb.site/articles/bike-loan-emi-pakistan): Bike loan monthly instalments and total cost.
+- [Percentage Calculator Pakistan](https://calculatormfb.site/articles/percentage-calculator-pakistan): Everyday percentage problems, solved.
+- [Pregnancy Calculator Pakistan](https://calculatormfb.site/articles/pregnancy-calculator-pakistan): Due date, trimesters and what to expect each week.
+- [BMI Calculator Pakistan](https://calculatormfb.site/articles/bmi-calculator-pakistan): BMI ranges and what they mean.
+- [GST Calculator Pakistan 18 Percent](https://calculatormfb.site/articles/gst-calculator-pakistan-18-percent): 18% GST with invoice examples.
+
+## Languages
+
+- [Urdu version](https://calculatormfb.site/ur/): The full calculator site in Urdu script.

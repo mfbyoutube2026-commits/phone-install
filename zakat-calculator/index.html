@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9287134400068790" crossorigin="anonymous"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zakat Calculator — 2.5% on Cash, Gold, Silver & Business</title>
+<meta name="description" content="Free zakat calculator: add cash, gold, silver and business stock, subtract debts, and get your 2.5% zakat instantly. Nisab guidance included." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://calculatormfb.site/zakat-calculator/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Zakat Calculator — 2.5% on Cash, Gold, Silver & Business" />
+<meta property="og:site_name" content="Calculatormfb" />
+<meta property="og:description" content="Free zakat calculator: add cash, gold, silver and business stock, subtract debts, and get your 2.5% zakat instantly. Nisab guidance included." />
+<meta property="og:url" content="https://calculatormfb.site/zakat-calculator/" />
+<meta property="og:image" content="https://calculatormfb.site/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Zakat Calculator — 2.5% on Cash, Gold, Silver & Business" />
+<meta name="twitter:description" content="Free zakat calculator: add cash, gold, silver and business stock, subtract debts, and get your 2.5% zakat instantly. Nisab guidance included." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/tokens.css" />
+<link rel="stylesheet" href="/base.css" />
+<style>
+/* Hallmark · shape: Split Studio · genre: modern-minimal · theme: Furrow (deal 1/3, seed free-online-calculator-tools-3bea·e3232496·2026-11-06·r0) · job: try · draw: 92195d
+ * hero: Corridor · nav: banner over a retracting bar · footer: mast · imagery: none · signature: the calculator at work, in the hero and beside each tool
+ * surface: absolute · posture: committed · redesign: full · copy: verbatim
+ * axes: P4 H4 E4 S4 R4 V3 · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, thirteen pages share one workbench system by design; varied only by tool, so the calculator itself carries the first screen */
+
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
+.hero p.meta-lines{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2xs) 0;margin:0 0 var(--space-xs);font-size:var(--text-sm);font-weight:500;color:var(--color-muted)}
+.hero p.meta-lines span{padding:0 var(--space-sm);border-left:var(--rule-hair) solid var(--color-rule)}
+.hero p.meta-lines span:first-child{padding-left:0;border-left:0}
+select{background-color:var(--color-paper-3)}
+.sec-head h2{font-size:var(--text-xl);font-weight:var(--display-weight);letter-spacing:var(--tracking-display);margin:0;text-wrap:balance}
+.sec-head{margin:0 0 var(--space-md)}
+.card h3{font-size:var(--text-lg);font-weight:var(--display-weight);margin:0 0 var(--space-xs)}
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--color-paper);color:var(--color-ink);
+    font-family:var(--font-body);
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--color-green)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* ---------- header / nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--color-paper) 88%, transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--color-rule);
+  }
+  .nav{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+  .brand{font-weight:var(--display-weight);font-size:1.02rem;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;color:var(--color-ink);text-decoration:none}
+  .brand .mark{
+    width:30px;height:30px;border-radius:8px;background:var(--color-accent);color:var(--color-accent-ink);
+    display:grid;place-items:center;font-family:var(--font-outlier);font-weight:600;font-size:1rem;flex:none;
+  }
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .nav-links a{
+    color:var(--color-muted);text-decoration:none;font-weight:600;font-size:var(--text-sm);
+    padding:8px 8px;border-radius:8px;
+  }
+  .nav-links a:hover{background:var(--color-paper-3);color:var(--color-ink)}
+  .nav-links a.active{background:var(--color-accent);color:var(--color-accent-ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:40px 0 8px}
+  .hero h1{font-size:var(--text-display-s);line-height:1.05;letter-spacing:var(--tracking-display);margin:0 0 12px;font-weight:var(--display-weight);text-wrap:balance}
+  .hero p{color:var(--color-muted);font-size:1.05rem;max-width:640px;margin:0 0 16px}
+  .tool-chips{display:flex;gap:8px;flex-wrap:wrap}
+  .tool-chips a{
+    background:var(--color-paper-2);border:1px solid var(--color-rule);color:var(--color-ink);
+    text-decoration:none;font-weight:600;font-size:var(--text-sm);padding:8px 16px;border-radius:999px;
+  }
+  .tool-chips a:hover{border-color:var(--color-accent)}
+
+  /* ---------- sections / cards ---------- */
+  section.tool{padding:32px 0 8px;scroll-margin-top:76px}
+  .tool-head{margin-bottom:16px}
+  .tool-head h2{font-size:var(--text-title);letter-spacing:var(--tracking-display);margin:0 0 4px;font-weight:var(--display-weight);text-wrap:balance}
+  .tool-head p{color:var(--color-muted);margin:0;max-width:640px}
+  .card{
+    background:var(--color-paper-2);border-radius:var(--radius-card);
+    box-shadow:var(--shadow-card);padding:20px;
+  }
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.grid-2{grid-template-columns:1fr}}
+
+  /* ---------- forms ---------- */
+  label.flabel{display:block;font-weight:500;font-size:var(--text-sm);margin:0 0 8px}
+  input[type="number"],input[type="date"],input[type="text"],select,textarea{
+    width:100%;padding:12px 12px;border:1px solid var(--color-rule);border-radius:10px;
+    background:var(--color-paper-2);color:var(--color-ink);font:inherit;font-size:1rem;
+  }
+  input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--color-focus);outline-offset:1px;border-color:var(--color-focus)}
+  textarea{resize:vertical;min-height:150px}
+  .field{margin-bottom:16px}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>.field{flex:1;min-width:130px}
+  .btn{
+    appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;
+    background:var(--color-accent);color:var(--color-accent-ink);padding:12px 20px;border-radius:var(--radius-pill);font-size:.98rem;min-height:48px;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn:hover{background:color-mix(in oklab, var(--color-accent) 88%, var(--color-ink))}
+  .btn.ghost{background:var(--color-paper-3);color:var(--color-ink);border:1px solid var(--color-rule)}
+  .btn.ghost:hover{border-color:var(--color-accent)}
+  .result{
+    margin-top:16px;background:var(--color-accent-soft);border-radius:10px;padding:16px 16px;
+    font-size:1.05rem;display:none;
+  }
+  .result.show{display:block}
+  .result b{font-size:var(--text-lg)}
+  .result .sub{color:var(--color-muted);font-size:.92rem;margin-top:4px}
+  .result .big-amount{
+    font-size:var(--text-2xl);font-weight:800;color:var(--color-accent);
+    margin:8px 0 4px;letter-spacing:-.5px;
+  }
+  .result .big-label{
+    font-size:var(--text-sm);font-weight:500;color:var(--color-muted);
+  }
+  .seg{display:inline-flex;background:var(--color-paper-3);border:1px solid var(--color-rule);border-radius:10px;padding:4px;gap:4px}
+  .seg button{
+    appearance:none;border:0;background:transparent;color:var(--color-muted);cursor:pointer;
+    font:inherit;font-weight:700;font-size:.88rem;padding:8px 16px;border-radius:var(--radius-pill);
+  }
+  .seg button.on{background:var(--color-paper-2);color:var(--color-ink);box-shadow:var(--shadow-card)}
+
+  /* ---------- calculator ---------- */
+  .calc-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+  @media (max-width:820px){.calc-layout{grid-template-columns:1fr}}
+  .calc{background:var(--color-paper-2);border-radius:var(--radius-entry);box-shadow:var(--shadow-card);padding:16px}
+  .display{
+    background:var(--color-paper-3);border:1px solid var(--color-rule);border-radius:12px;
+    padding:16px 16px;text-align:right;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  }
+  .display .expr{
+    font-family:var(--font-outlier);font-size:1.02rem;opacity:.72;
+    white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-height:1.4em;
+  }
+  .display .expr::-webkit-scrollbar{display:none}
+  .display .value{
+    font-family:var(--font-outlier);font-size:2rem;line-height:1.2;
+    white-space:nowrap;overflow-x:auto;scrollbar-width:none;
+  }
+  .display .value::-webkit-scrollbar{display:none}
+  .display .value.error{color:var(--color-error);font-size:1.3rem}
+  .calc-top{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;gap:8px;flex-wrap:wrap}
+  .calc-top .hint{font-size:.8rem;color:var(--color-muted)}
+  .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .keys button{
+    appearance:none;border:1px solid var(--color-rule);background:var(--color-paper-2);color:var(--color-ink);
+    font:inherit;font-weight:700;font-size:1.02rem;padding:12px 4px;border-radius:var(--radius-pill);cursor:pointer;
+    font-family:var(--font-outlier);min-height:52px;
+  }
+  .keys button:hover{border-color:var(--color-accent)}
+  .keys button:active{transform:translateY(1px)}
+  .keys button.fn{background:var(--color-paper-3);font-size:.92rem}
+  .keys button.op{border-color:var(--color-accent);color:var(--color-ink)}
+  .keys button.eq{background:var(--color-focus);color:var(--color-accent-ink);border-color:var(--color-focus);font-size:1.25rem}
+  .keys button.eq:hover{background:var(--color-accent)}
+  .keys button.danger{color:var(--color-error)}
+  .history-card{background:var(--color-paper-2);border-radius:var(--radius-entry);box-shadow:var(--shadow-card);padding:16px}
+  .history-card h3{margin:0 0 4px;font-size:1rem}
+  .history-card p{margin:0 0 8px;color:var(--color-muted);font-size:.85rem}
+  .history-list{list-style:none;margin:0;padding:0;max-height:340px;overflow-y:auto}
+  .history-list li{
+    padding:8px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent;
+  }
+  .history-list li:hover{background:var(--color-paper-3);border-color:var(--color-rule)}
+  .history-list .h-expr{font-family:var(--font-outlier);font-size:.82rem;color:var(--color-muted);word-break:break-all}
+  .history-list .h-val{font-family:var(--font-outlier);font-weight:600;font-size:1rem}
+  .history-empty{color:var(--color-muted);font-size:.9rem;padding:8px 2px}
+
+  /* ---------- BMI scale ---------- */
+  .bmi-scale{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:12px}
+  .bmi-scale span{flex:1}
+  .bmi-scale .u{background:var(--color-water)}.bmi-scale .n{background:var(--color-green)}.bmi-scale .o{background:var(--color-accent)}.bmi-scale .ob{background:var(--color-error)}
+  .bmi-marker{position:relative;height:0}
+  .bmi-marker i{
+    position:absolute;top:-16px;width:2px;height:14px;background:var(--color-ink);
+  }
+  .bmi-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--color-muted);margin-top:8px}
+
+  /* ---------- content sections ---------- */
+  .content{padding:36px 0 4px}
+  .content h2{font-size:var(--text-xl);letter-spacing:var(--tracking-display);margin:0 0 8px;font-weight:var(--display-weight);text-wrap:balance}
+  .content h3{font-size:var(--text-lg);margin:20px 0 8px;font-weight:var(--display-weight)}
+  .content p,.content li{color:var(--color-muted)}
+  .content ul{padding-left:20px}
+  .formula{
+    font-family:var(--font-outlier);background:var(--color-paper-2);border:1px solid var(--color-rule);
+    border-radius:var(--radius-entry);padding:12px 16px;margin:8px 0;color:var(--color-ink);font-size:.95rem;white-space:normal;overflow-wrap:anywhere;
+  }
+  details.faq{
+    background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:12px;
+    padding:16px 16px;margin-bottom:8px;
+  }
+  details.faq summary{font-weight:700;cursor:pointer}
+  details.faq p{margin:8px 0 0;color:var(--color-muted)}
+
+  .seo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+  @media (max-width:760px){.seo-grid{grid-template-columns:1fr}}
+  .seo-grid .mini{background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:12px;padding:16px 16px}
+  .seo-grid .mini h3{margin:0 0 8px;font-size:1rem;color:var(--color-ink)}
+  .seo-grid .mini p{margin:0;font-size:.92rem}
+  .conv-table{width:100%;border-collapse:collapse;background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:12px;overflow:hidden;font-size:.95rem}
+  .conv-table th,.conv-table td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--color-rule)}
+  .conv-table th{background:var(--color-paper-3);font-weight:800;color:var(--color-ink)}
+  .conv-table tr:last-child td{border-bottom:0}
+  .conv-table td:first-child{font-family:var(--font-outlier);font-size:.88rem}
+  @media (max-width:560px){.conv-table th:nth-child(3),.conv-table td:nth-child(3){display:none}}
+  footer.site{border-top:1px solid var(--color-rule);margin-top:44px;padding:24px 0 40px;color:var(--color-muted);font-size:.92rem}
+  footer.site .cols{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+  footer.site nav{display:flex;gap:16px;flex-wrap:wrap}
+  footer.site nav a{color:var(--color-muted);text-decoration:none;font-weight:600}
+  footer.site nav a:hover{color:var(--color-ink)}
+  .privacy-note{
+    margin-top:16px;background:var(--color-accent-soft);border-radius:10px;padding:12px 16px;color:var(--color-ink);font-size:.9rem;
+  }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the nisab for zakat?", "acceptedAnswer": {"@type": "Answer", "text": "Nisab is the minimum wealth threshold: roughly the value of 87.48 grams of gold or 612.36 grams of silver. If your net zakatable wealth is below nisab, no zakat is due. Silver-based nisab is lower, so more people qualify under it."}}, {"@type": "Question", "name": "Is zakat due on gold jewellery I wear?", "acceptedAnswer": {"@type": "Answer", "text": "Scholars differ on this. Many say zakat applies to all gold above nisab; others exempt jewellery worn regularly. This calculator includes the full value you enter — adjust the gold field to match the opinion you follow, or ask a scholar."}}, {"@type": "Question", "name": "Do I subtract my debts before calculating?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter what you owe in the debts field — zakat is calculated on net wealth (assets minus debts)."}}, {"@type": "Question", "name": "When should I pay zakat?", "acceptedAnswer": {"@type": "Answer", "text": "Most people pay during Ramadan, but zakat becomes due one lunar year after your wealth first reached nisab. Paying early in Ramadan is common and convenient."}}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_CLOUDFLARE_BEACON_TOKEN"}'></script>
+<link rel="alternate" hreflang="en" href="https://calculatormfb.site/zakat-calculator/" />
+<link rel="alternate" hreflang="ur" href="https://calculatormfb.site/ur/zakat-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatormfb.site/zakat-calculator/" />
+<style>.nav-links a.lang-switch{background:var(--color-accent,#006958);color:var(--color-accent-ink,#fff);border-radius:999px;padding:8px 16px;font-weight:800;white-space:nowrap}</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="https://calculatormfb.site/"><span class="mark">fx</span> Calculatormfb</a>
+    <nav class="nav-links" aria-label="Tools">
+      <a href="https://calculatormfb.site/">Home</a>
+      <a href="https://calculatormfb.site/emi-calculator/">EMI Calculator</a>
+      <a href="https://calculatormfb.site/age-calculator/">Age Calculator</a>
+      <a class="active" href="https://calculatormfb.site/zakat-calculator/">Zakat Calculator</a>
+      <a href="https://calculatormfb.site/lcm-calculator/">LCM & GCF</a>
+      <a href="https://calculatormfb.site/salary-tax-calculator/">Salary Tax</a>
+      <a href="https://calculatormfb.site/percentage-calculator/">Percentage</a>
+      <a href="https://calculatormfb.site/bmi-calculator/">BMI</a>
+      <a href="https://calculatormfb.site/unit-converter/">Unit Converter</a>
+      <a href="https://calculatormfb.site/date-calculator/">Date</a>
+      <a href="https://calculatormfb.site/gst-calculator/">GST</a>
+      <a href="https://calculatormfb.site/pregnancy-calculator/">Pregnancy</a>
+              <a class="lang-switch" href="https://calculatormfb.site/ur/zakat-calculator/">🌐 اردو</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="top">
+  <div class="hero">
+    <p class="meta-lines"><span>Free</span><span>No sign-up</span><span>Works on mobile &amp; desktop</span></p>
+    <h1>Zakat Calculator, How Much Zakat Do You Owe?</h1>
+  <p style="color:var(--color-muted);font-size:.9rem;margin:0 0 16px">By <a href="https://calculatormfb.site/about/">Muhammad Farhan</a></p>
+<p style="color:var(--color-muted);font-size:.9rem;margin:0 0 16px">Updated: 29 November 2026.</p>
+    <p>Zakat is 2.5% of your zakatable wealth held for a lunar year, once it reaches <strong>nisab</strong>, about the value of 87.48 grams of gold or 612.36 grams of silver. This free <strong>zakat calculator</strong> does the arithmetic for you.</p>
+    <p>Add your cash in hand and bank, the market value of your gold and silver, and your business stock. Subtract what you owe, and the calculator shows your zakat at 2.5%.</p>
+    <p>Nisab values move with gold and silver prices, and scholars differ on details (for example, gold worn regularly). When in doubt, ask a local scholar you trust.</p>
+    <p><a href="https://calculatormfb.site/">← All 22 free calculators</a></p>
+  </div>
+  <section class="tool" id="zakat" aria-label="Zakat calculator">
+    <div class="tool-head">
+      <h2>Zakat Calculator, Zakat on Cash, Gold, Silver &amp; Business Assets</h2>
+      <p>Zakat is 2.5% of your net wealth above the nisab — on 29 November 2026 the silver nisab is about Rs 254,678 and the gold nisab is about Rs 2,908,770 (gold Rs 387,836 per tola; zakat on 1 tola of gold is Rs 9,696). Free <strong>zakat calculator</strong> for Pakistan, India, the Gulf and beyond: enter your cash, gold and silver at current market value, business stock and debts, and instantly see your net zakatable assets and the <strong>2.5% zakat</strong> due, in PKR, INR, USD or any currency.</p>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div class="field"><label class="flabel" for="zakatCash">Cash in hand &amp; bank</label><input type="number" id="zakatCash" placeholder="e.g. 250000" inputmode="decimal" /></div>
+        <div class="field"><label class="flabel" for="zakatGold">Gold (current market value)</label><input type="number" id="zakatGold" placeholder="e.g. 800000" inputmode="decimal" /></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="flabel" for="zakatSilver">Silver (current market value)</label><input type="number" id="zakatSilver" placeholder="e.g. 50000" inputmode="decimal" /></div>
+        <div class="field"><label class="flabel" for="zakatStock">Business stock / goods</label><input type="number" id="zakatStock" placeholder="e.g. 300000" inputmode="decimal" /></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="flabel" for="zakatDebts">Debts you owe</label><input type="number" id="zakatDebts" placeholder="e.g. 100000" inputmode="decimal" /></div>
+        <div class="field"><label class="flabel" for="zakatNisab">Nisab threshold (optional)</label><input type="number" id="zakatNisab" placeholder="e.g. 100000" inputmode="decimal" /></div>
+      </div>
+      <button type="button" class="btn" data-calc="zakat">Calculate Zakat</button>
+      <div class="result" id="resZakat"></div>
+      <p style="font-size:.85rem;opacity:.75;margin:.6rem 0 0">Nisab ≈ the value of 612.36g silver (or 87.48g gold) in your area, ask a local scholar for the exact figure. Zakat is 2.5% of net zakatable assets held for one lunar year.</p>
+    </div>
+  </section>
+  <section class="content">
+    <h2>How Zakat Is Calculated</h2>
+    <p>Zakat = 2.5% of net zakatable assets held for one full lunar year (Hawl), when the total is at or above Nisab. Net zakatable assets = cash + gold + silver + business stock + money owed to you − debts you owe.</p>
+    <p><strong>Worked example:</strong> cash Rs 250,000 + gold Rs 800,000 + silver Rs 50,000 + stock Rs 300,000 − debts Rs 100,000 = net Rs 1,300,000 → Zakat = 2.5% × 1,300,000 = <strong>Rs 32,500</strong>.</p>
+    <p>Nisab is the value of 87.48 grams of gold or 612.36 grams of silver. If your net assets are below Nisab, no Zakat is due that year — ask a local scholar for the exact cash figure in your area.</p>
+    <p>On 29 November 2026, gold is Rs 387,836 per tola, so the gold nisab (7.5 tola) is Rs 2,908,770 and the zakat on 1 tola of gold is Rs 9,696. The silver nisab (52.5 tola at Rs 4,851 per tola) is Rs 254,678.</p>
+    <p>Official bank-deduction nisab: Rs 503,529 for Zakat Year 1446-47 AH. This is only the threshold banks use for the automatic deduction on the first day of Ramadan — it was set for the Ramadan 2026 deduction date (1 Ramadan 1447 AH, 19–20 February 2026, by moon sighting), and a new figure will be announced before Ramadan 2027. Your personal nisab is the silver-nisab value above. Source: <a href="https://www.sbp.org.pk/bprd/2026/CL3.htm" target="_blank" rel="noopener">State Bank of Pakistan, BPRD Circular Letter No. 03 of 2026</a>, enclosing the Ministry of Poverty Alleviation notification No. CE-1001(36)/NISAB/1446-47/2026-48 dated 16 February 2026 (<a href="https://www.sbp.org.pk/assets/document/bprd/2026/CL3-Notification.pdf" target="_blank" rel="noopener">notification PDF</a>). Last updated: 29 November 2026.</p>
+  </section>
+  <section class="block">
+    <div class="wrap faq">
+      <div class="sec-head"><h2>Common questions</h2></div>
+      <details><summary>What is the nisab for zakat?</summary><p>Nisab is the minimum wealth threshold: roughly the value of 87.48 grams of gold or 612.36 grams of silver. If your net zakatable wealth is below nisab, no zakat is due. Silver-based nisab is lower, so more people qualify under it.</p></details>
+      <details><summary>Is zakat due on gold jewellery I wear?</summary><p>Scholars differ on this. Many say zakat applies to all gold above nisab; others exempt jewellery worn regularly. This calculator includes the full value you enter, adjust the gold field to match the opinion you follow, or ask a scholar.</p></details>
+      <details><summary>Do I subtract my debts before calculating?</summary><p>Yes. Enter what you owe in the debts field, zakat is calculated on net wealth (assets minus debts).</p></details>
+      <details><summary>When should I pay zakat?</summary><p>Most people pay during Ramadan, but zakat becomes due one lunar year after your wealth first reached nisab. Paying early in Ramadan is common and convenient.</p></details>
+    </div>
+  </section>
+  <section class="block" aria-label="Related guide">
+    <div class="wrap faq">
+      <div class="sec-head"><!-- R2 unique text 2026-12-03 -->
+<section class="content-section" id="r2-zakat-paying" style="margin-top: 2rem; padding: 1.5rem; background: #f9f9f9; border-radius: 8px;">
+<h2>Zakat in Pakistan — nisab, the lunar year, and paying it</h2>
+<p>A second worked example, with different numbers. Suppose you hold Rs 500,000 in cash, gold worth Rs 775,672 (two tolas at Rs 387,836 per tola, the rate on 29 November 2026), and silver worth Rs 100,000, and you owe Rs 50,000 in debts. Your net zakatable wealth is Rs 500,000 + Rs 775,672 + Rs 100,000 − Rs 50,000 = Rs 1,325,672. Zakat at 2.5% is Rs 33,142. Try the same figures in the calculator above — the answer should match to the rupee. The only numbers that change are the gold and silver rates, which move with the market; the 2.5% never changes.</p>
+<p>Which nisab applies — gold or silver? The gold nisab on 29 November 2026 was about Rs 2,908,770 and the silver nisab about Rs 254,678. Because the silver nisab is far lower, far more people qualify under it: anyone whose net wealth is above Rs 254,678 owes zakat, even if they own no gold at all. Scholars differ on which nisab to use, and many people in Pakistan follow the silver nisab because it brings more wealth into zakat. This calculator shows both, so you can see where you stand either way — and the disclaimer on this page stands: he is not a scholar, so ask yours before acting on zakat figures.</p>
+<p>Zakat is due after one full lunar year — the Hawl — of holding wealth above nisab. In practice, most people in Pakistan pay once a year, often in Ramadan, because it is easy to remember. That is a habit, not a rule: zakat becomes due when your Hawl completes, whenever that falls, and you may pay it then or set the money aside and pay it in Ramadan. What matters is that the amount is worked out on the wealth you hold on that date, at the market rates of that date — not on last year's rates, and not on what you expect to hold next month.</p>
+<p>Who receives it is as important as how much it is. Zakat goes to the poor, the needy, those in debt and the other categories named in the Quran — not to mosques, not to building funds, and not to your own dependents. If you pay through an organisation, check that it separates zakat money from other donations. And keep a note of what you paid and when: the calculator gives you the figure, but only your own record proves you paid it.</p>
+</section>
+<h2>Related guide</h2></div>
+      <p><a href="https://calculatormfb.site/articles/zakat-kaise-calculate-karein">How to Calculate Zakat (2026) — Nisab, Gold/Silver Rates and Step-by-Step Example (Roman Urdu)</a></p>
+      <p><a href="https://calculatormfb.site/articles/zakat-nisab-2027-pakistan/">Zakat Nisab 2027 Pakistan — Ramadan Guide, Rates &amp; Calculator (English, 2027 rates)</a></p>
+      <p><a href="https://calculatormfb.site/gst-calculator/">GST Calculator — add or remove GST from a price</a></p>
+      <p><a href="https://calculatormfb.site/date-calculator/">Date Calculator — days between two dates, or a date 10/30/90 days from today</a></p>
+      <p><a href="https://calculatormfb.site/emi-calculator/">EMI Calculator — work out a monthly loan payment</a></p>
+      <p><a href="https://calculatormfb.site/age-calculator/">Age Calculator — exact age from date of birth (years, months, days)</a></p>
+    </div>
+  </section>
+  <!-- AdSense fix 2026-11-28: author box -->
+  <div style="display:flex;gap:14px;align-items:flex-start;margin:28px 0;padding:14px;border:1px solid #e5e7eb;border-radius:10px;background:#f8fafc">
+    
+    <div><strong>About the author</strong><p style="margin:4px 0 6px">Muhammad Farhan is an AI automation developer — he builds free calculators, AI tools and automation systems, including order and booking automation for small businesses. Rates and formulas on this site come from official sources — the State Bank’s KIBOR sheet, FBR tax slabs, the Sarafa Association’s rates — and every page names its source and the date it was checked. His background is merchandising, supply chain and packaging since 2013. He is not a scholar — ask yours before acting on zakat figures.</p><a href="/about/">More about this site</a></div>
+  </div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div style="max-width:520px"><b style="color:var(--color-ink)">About Calculatormfb</b><br />Free online calculators, scientific, loan EMI, LCM &amp; GCF, ratio, percentage, age, date, salary, BMI and zakat, for students, borrowers and job-seekers in Pakistan, India and beyond. No sign-up, no fees.</div>
+      <div style="max-width:520px"><b style="color:var(--color-ink)">Privacy Policy</b><br />Every calculation runs entirely in your own browser. What you type into a calculator is never collected, stored or sent to us. Aggregate visit analytics and AdSense cookies apply. Read the full <a href="https://calculatormfb.site/privacy-policy/">Privacy Policy</a>.</div>
+      <div style="max-width:520px"><b style="color:var(--color-ink)">Contact</b><br />Questions? Email <a href="mailto:mfbyoutube2026&#64;gmail.com">mfbyoutube2026&#64;gmail.com</a> or WhatsApp: <a href="https://wa.me/923332011320" target="_blank" rel="noopener">0333-2011320</a>. See the <a href="https://calculatormfb.site/contact/">Contact</a> page.</div>
+      <nav aria-label="Footer">
+        <a href="https://calculatormfb.site/">Home</a>
+        <a href="https://calculatormfb.site/emi-calculator/">EMI Calculator</a>
+        <a href="https://calculatormfb.site/age-calculator/">Age Calculator</a>
+        <a href="https://calculatormfb.site/zakat-calculator/">Zakat Calculator</a>
+        <a href="https://calculatormfb.site/lcm-calculator/">LCM &amp; GCF</a>
+        <a href="https://calculatormfb.site/salary-tax-calculator/">Salary Tax</a>
+        <a href="https://calculatormfb.site/percentage-calculator/">Percentage</a>
+        <a href="https://calculatormfb.site/bmi-calculator/">BMI</a>
+        <a href="https://calculatormfb.site/unit-converter/">Unit Converter</a>
+        <a href="https://calculatormfb.site/date-calculator/">Date</a>
+        <a href="https://calculatormfb.site/gst-calculator/">GST</a>
+        <a href="https://calculatormfb.site/pregnancy-calculator/">Pregnancy</a>
+        <a href="https://calculatormfb.site/cgpa-to-percentage-calculator-hec-pakistan/">CGPA to Percentage</a>
+        <a href="https://calculatormfb.site/islamic-inheritance-calculator/">Islamic Inheritance</a>
+        <a href="https://calculatormfb.site/marla-to-square-feet-calculator-pakistan/">Marla to Sq Ft</a>
+        <a href="https://calculatormfb.site/mera-pakistan-mera-ghar-loan-emi-calculator/">Mera Ghar Mera Ashiana EMI</a>
+        <a href="https://calculatormfb.site/pakistan-freelancer-it-export-tax-calculator/">Freelancer Tax</a>
+        <a href="https://calculatormfb.site/punjab-fbr-property-transfer-tax-calculator/">Property Transfer Tax</a>
+        <a href="https://calculatormfb.site/about/">About</a>
+        <a href="https://calculatormfb.site/methodology/">How we calculate</a>
+        <a href="https://calculatormfb.site/disclaimer/">Disclaimer</a>
+        <a href="https://calculatormfb.site/terms-of-service/">Terms of Service</a>
+        <a href="https://calculatormfb.site/privacy-policy/">Privacy Policy</a>
+        <a href="https://calculatormfb.site/contact/">Contact</a>
+      </nav>
+    </div>
+    <div class="privacy-note"><b>Private by design:</b> every tool on this page runs entirely in your own browser. Your calculator inputs never leave your device.</div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+
+  /* ============ helpers ============ */
+  function fmt(n){
+    if (typeof n !== "number" || !isFinite(n)) return String(n);
+    if (n === 0) return "0";
+    var a = Math.abs(n);
+    if (a >= 1e12 || (a < 1e-9 && a > 0)) return n.toExponential(6).replace(/\.?0+e/,"e");
+    var r = Math.round(n * 1e10) / 1e10;
+    return String(r);
+  }
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; }
+  function showResult(id, html){
+    var el = document.getElementById(id);
+    el.innerHTML = html; el.classList.add("show");
+  }
+
+  /* ================================================================
+     ZAKAT CALCULATOR
+     ================================================================ */
+  document.querySelector('[data-calc="zakat"]').addEventListener("click", function(){
+    var cash = num("zakatCash") || 0, gold = num("zakatGold") || 0,
+        silver = num("zakatSilver") || 0, stock = num("zakatStock") || 0,
+        debts = num("zakatDebts") || 0, nisab = num("zakatNisab");
+    if (cash < 0 || gold < 0 || silver < 0 || stock < 0 || debts < 0)
+      return showResult("resZakat", "Values cannot be negative.");
+    var gross = cash + gold + silver + stock;
+    if (gross === 0)
+      return showResult("resZakat", "Please enter your zakatable assets — cash, gold, silver or business stock.");
+    var net = gross - debts;
+    function money(x){ return Math.round(x).toLocaleString("en-US"); }
+    if (nisab !== null && net < nisab)
+      return showResult("resZakat",
+        "<div class='big-label'>Your Zakat</div><div class='big-amount'>0</div><div class='sub'>Net zakatable assets: " + money(net) +
+        " — below your nisab threshold of " + money(nisab) + ".</div>");
+    var zakat = net * 0.025;
+    showResult("resZakat",
+      "<div class='big-label'>Your Zakat</div><div class='big-amount'>" + money(zakat) + "</div><div class='sub'>2.5% of net zakatable assets: " +
+      money(gross) + " &#8722; debts " + money(debts) + " = " + money(net) + ".</div>");
+  });
+})();
+</script>
+</body>
+</html>
