@@ -8,9 +8,12 @@
 #
 # v2 — the installed code is SAVED, not lost with the runner: after a
 # successful install+test, the repo's files (without dependency folders like
-# node_modules) are pushed to a branch named installed/<owner>-<repo> in THIS
-# repo, together with an INSTALL-REPORT.md. Open this repo in the GitHub app,
-# switch to that branch, and browse or download the code.
+# node_modules, and WITHOUT the target repo's .github/workflows/ files —
+# GitHub's token cannot push workflow files, and 'workflows' is not a valid
+# permission scope, so they are excluded) are pushed to a branch named
+# installed/<owner>-<repo> in THIS repo, together with an INSTALL-REPORT.md.
+# Open this repo in the GitHub app, switch to that branch, and browse or
+# download the code.
 #
 # Security: the input is passed via env (not interpolated into the script),
 # validated against owner/repo format, and only ever runs on an ephemeral
@@ -28,10 +31,6 @@ name: Install a repo from your phone
 
 permissions:
   contents: write
-  # Needed because a saved branch can contain the target repo's own
-  # .github/workflows/ files — GitHub refuses a push that creates/updates
-  # workflow files unless the token has workflows permission.
-  workflows: write
 
 jobs:
   install:
@@ -163,7 +162,7 @@ jobs:
           write_summary_file
           cp summary.md install-report.md
           SAVED_DIR="$(mktemp -d)"
-          (cd target && tar --exclude='./.git' --exclude='./node_modules' --exclude='./__pycache__' --exclude='./.venv' --exclude='./venv' --exclude='./.tox' --exclude='./.pytest_cache' -cf - .) | (cd "$SAVED_DIR" && tar -xf -)
+          (cd target && tar --exclude='./.git' --exclude='./node_modules' --exclude='./__pycache__' --exclude='./.venv' --exclude='./venv' --exclude='./.tox' --exclude='./.pytest_cache' --exclude='./.github/workflows' -cf - .) | (cd "$SAVED_DIR" && tar -xf -)
           cp install-report.md "$SAVED_DIR/INSTALL-REPORT.md"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
