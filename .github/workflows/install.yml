@@ -28,6 +28,10 @@ name: Install a repo from your phone
 
 permissions:
   contents: write
+  # Needed because a saved branch can contain the target repo's own
+  # .github/workflows/ files — GitHub refuses a push that creates/updates
+  # workflow files unless the token has workflows permission.
+  workflows: write
 
 jobs:
   install:
@@ -50,7 +54,7 @@ jobs:
           STACK="not detected"
           INSTALL_RESULT="not attempted"
           TEST_RESULT="not attempted"
-          SAVE_RESULT="not saved (install failed)"
+          SAVE_RESULT="not saved yet"
           EXIT_CODE=0
 
           write_summary_file() {
@@ -172,9 +176,11 @@ jobs:
             if git push origin "$BRANCH" --force; then
               SAVE_RESULT="✅ branch \`$BRANCH\`"
             else
+              SAVE_RESULT="❌ save failed — push rejected (see logs)"
               fail "could not push saved branch $BRANCH"
             fi
           else
+            SAVE_RESULT="❌ save failed — could not commit branch"
             fail "could not commit saved branch $BRANCH"
           fi
           echo "Saved to branch: $BRANCH"
